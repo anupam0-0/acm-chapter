@@ -16,7 +16,7 @@ const App = () => {
   return (
     <div className="bg-neutral-50">
       <Navbar />
-      <div className="h-18" />
+
 
       <Routes>
         <Route path="/" element={<Home />} />
@@ -31,7 +31,7 @@ const App = () => {
         <Route path="*" element={<ErrorPage />} />
       </Routes>
 
-      <Footer/>
+      <Footer />
     </div>
   );
 };

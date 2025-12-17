@@ -22,7 +22,7 @@ const HighlightHeader = () => {
 			<div className="flex flex-col justify-between gap-16 md:gap-28  py-12 lg:py-14 2xl:py-2=16 max-w-[9a0rem] mx-auto">
 				<div className="h-full w-full flex justify-center ">
 					<div className="h-[34rem] w-[30rem] ">
-						<div className="bg-neutral-200 shadow rounded-2xl h-full w-full"></div>
+						<img src="/highestact.png" alt="Highlight" className="bg-neutral-200 shadow rounded-2xl h-full w-full object-cover" />
 					</div>
 				</div>
 			</div>

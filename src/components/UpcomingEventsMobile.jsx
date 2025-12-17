@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { motion, useMotionValue } from "framer-motion";
 import { TextAnimate } from "./magicui/TextAnimate";
-import {UpcomingEventsDataMobile} from "../lib/data/landing-page/events.data"
+import { UpcomingEventsDataMobile } from "../lib/data/landing-page/events.data"
 
 
 const ONE_SECOND = 1000;
@@ -15,7 +15,7 @@ const SPRING_OPTIONS = {
   damping: 80,
 };
 
- const SwipeCarousel = () => {
+const SwipeCarousel = () => {
   const [imgIndex, setImgIndex] = useState(0);
 
   const dragX = useMotionValue(0);
@@ -60,7 +60,7 @@ const SPRING_OPTIONS = {
           x: dragX,
         }}
         animate={{
-          translateX: `-${imgIndex * 100}%`,
+          translateX: `-${imgIndex * 100}vw`,
         }}
         transition={SPRING_OPTIONS}
         onDragEnd={onDragEnd}
@@ -80,19 +80,20 @@ const Images = ({ imgIndex }) => {
     <>
       {UpcomingEventsDataMobile.map((imgSrc, idx) => {
         return (
-          <motion.div
-            key={idx}
-            style={{
-              backgroundImage: `url(${imgSrc})`,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-            }}
-            animate={{
-              scale: imgIndex === idx ? 0.95 : 0.85,
-            }}
-            transition={SPRING_OPTIONS}
-            className="aspect-video w-[calc(100vw-1rem)] mx-2  shrink-0 rounded-xl bg-neutral-800 object-cover"
-          />
+          <div key={idx} className="w-screen shrink-0 flex justify-center items-center">
+            <motion.div
+              style={{
+                backgroundImage: `url(${imgSrc})`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+              }}
+              animate={{
+                scale: imgIndex === idx ? 0.95 : 0.85,
+              }}
+              transition={SPRING_OPTIONS}
+              className="aspect-[1/1.414] w-[90vw] shrink-0 rounded-xl bg-neutral-800 object-cover"
+            />
+          </div>
         );
       })}
     </>
@@ -107,9 +108,8 @@ const Dots = ({ imgIndex, setImgIndex }) => {
           <button
             key={idx}
             onClick={() => setImgIndex(idx)}
-            className={`h-2 w-2 rounded-full transition-colors ${
-              idx === imgIndex ? "bg-neutral-500" : "bg-neutral-300"
-            }`}
+            className={`h-2 w-2 rounded-full transition-colors ${idx === imgIndex ? "bg-neutral-500" : "bg-neutral-300"
+              }`}
           />
         );
       })}

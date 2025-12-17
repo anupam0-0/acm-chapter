@@ -1,5 +1,5 @@
-import arco from "/src/assets/star.jpg";
-import mario from "/src/assets/astro.jpg";
+import dv from "../../public/dvevent.png";
+import mmb from "../../public/mmb.png";
 import { motion } from "framer-motion";
 import { TextAnimate } from "./magicui/TextAnimate";
 import { BlurFade } from "./magicui/BlurFade";
@@ -9,18 +9,18 @@ import { ArrowUpRight } from "lucide-react";
 const events = [
 	{
 		id: 1,
-		image: arco,
-		title: "OMG! Arco is here!",
+		image: dv,
+		title: "Data Visualization Event",
 		description:
-			"Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum neque esse alias impedit mollitia fugit quaerat nihil aliquam.",
+			"This is a Data Visualization Event, where participants will be given a dataset and they have to visualize it using any tool of their choice.",
 		delay: 0.3,
 	},
 	{
 		id: 2,
-		image: mario,
-		title: "Marco Polo Mario",
+		image: mmb,
+		title: "Micro Mouse Bot",
 		description:
-			"Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum neque esse alias impedit mollitia fugit quaerat nihil aliquam.",
+			"This is a Micro Mouse Bot Event, where participants will be make a maze solver bot virtually.",
 		delay: 0.45,
 	},
 ];
@@ -63,7 +63,7 @@ function UpcomingEventsHeader() {
 // 4. List component
 function UpcomingEventList({ events }) {
 	return (
-		<motion.div className="grid grid-cols-1 lg:grid-cols-2 md:gap-16 lg:gap-8 xl:gap-10 py-4">
+		<motion.div className="flex flex-wrap justify-center gap-8 md:gap-16 py-4">
 			{events.map((event) => (
 				<BlurFade key={event.id} delay={event.delay} inView>
 					<UpcomingEventCard
@@ -85,7 +85,7 @@ function UpcomingEventCard({ image, title, description }) {
 			whileInView={{ opacity: 1, scale: 1 }}
 			viewport={{ once: true }}
 			transition={{ duration: 0.5, ease: "easeInOut" }}
-			className="grow shrink-0 aspect-video relative cursor-pointer group "
+			className="grow shrink-0 h-[350px] md:h-[400px] aspect-[1/1.414] relative cursor-pointer group "
 		>
 			<motion.div className="absolute inset-0 bg-neutral-800 -z-10 rounded-lg " />
 			<motion.div

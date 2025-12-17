@@ -3,17 +3,17 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { TextAnimate } from "./magicui/TextAnimate";
 import { BlurFade } from "./magicui/BlurFade";
 import { ArrowRight, ArrowUpRight, Calendar } from "lucide-react";
-import {PreviousEventsData} from "../lib/data/landing-page/events.data"
+import { PreviousEventsData } from "../lib/data/landing-page/events.data"
 
 export default function HorizontalScroll() {
   const targetRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: targetRef,
   });
-  const x = useTransform(scrollYProgress, [0, 1], ["28%", "-300%"]);
+  const x = useTransform(scrollYProgress, [0, 1], ["10%", "-100%"]);
 
   return (
-    <div ref={targetRef} className="relative h-[600vh]">
+    <div ref={targetRef} className="relative h-[300vh]">
       <div className="sticky flex flex-col 4xl:gap-40 justify-between h-[100dvh] top-2 py-16 2xl:py-20 4xl:py-30 overflow-hidden ">
         {/* title */}
         <PreviousEventsHeader />
@@ -27,8 +27,8 @@ export default function HorizontalScroll() {
               <motion.div
                 key={i}
                 whileHover={{ y: -15 }}
-                animate={{x: 150 }}
-                className={`w-full h-full max-h-[60rem] relative aspect-video cursor-pointer group `}
+                animate={{ x: 150 }}
+                className={`w-full h-full max-h-[70vh] relative aspect-[1/1.414] cursor-pointer group `}
               >
                 <img
                   src={event.image}
@@ -65,7 +65,7 @@ export default function HorizontalScroll() {
 
 function PreviousEventsHeader() {
   return (
-    <div  className="px-max mx-auto">
+    <div className="px-max mx-auto">
       <h1 className="font-black w-fit font-bebas-neue text-shadow-xs tracking-wide text-heading relative top-0">
         <TextAnimate animation="blurIn" as="h1" by="character" delay={0.3}>
           Previous events
